@@ -1,0 +1,39 @@
+{
+  "registry_version": "1.0",
+  "components": [
+    {
+      "component_id": "fixture-manual-tool",
+      "revision": "1.0.0",
+      "sha256": "f7d497a70b1cb5fc75a4c6cc4fb222f21af32e9e9a9e544d94664541f1f650f9",
+      "kind": "manual_fixture_tool",
+      "summary_status": "GREEN",
+      "rights": {
+        "code_commercial_use": true,
+        "weights_commercial_use": true,
+        "train_or_modify": true,
+        "output_commercial_use": true,
+        "redistribute": true,
+        "ship_rights": false,
+        "lineage_evidence": "REVIEWED"
+      },
+      "evidence": ["project-controlled procedural fixture"]
+    },
+    {
+      "component_id": "noobai-xl-1.0",
+      "revision": "1.0",
+      "sha256": "c1bed239d04d59ec3d53d0a55f2d0ad8626865f35a5c14d9f991fbed90f5ddc4",
+      "kind": "model",
+      "summary_status": "DENY_PRODUCTION",
+      "rights": {
+        "code_commercial_use": true,
+        "weights_commercial_use": false,
+        "train_or_modify": false,
+        "output_commercial_use": false,
+        "redistribute": false,
+        "ship_rights": false,
+        "lineage_evidence": "INCOMPLETE"
+      },
+      "evidence": ["deny fixture; production use blocked"]
+    }
+  ]
+}

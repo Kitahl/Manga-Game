@@ -1,0 +1,8 @@
+{
+  "profiles": [
+    {"profile_id":"style-clean-mono","ink_gain":1.0,"black_threshold":0.72,"tone_frequency":88.0,"tone_angle":0.0,"tone_softness":0.05,"hatch_mix":0.0,"solid_black_mix":0.15,"colour_mix":0.0,"saturation":0.0,"contrast":1.05,"border_weight":1.0,"deformation_amount":0.0,"material_overrides":{}},
+    {"profile_id":"style-dense-horror","ink_gain":1.18,"black_threshold":0.54,"tone_frequency":128.0,"tone_angle":0.42,"tone_softness":0.025,"hatch_mix":0.22,"solid_black_mix":0.68,"colour_mix":0.0,"saturation":0.0,"contrast":1.28,"border_weight":1.2,"deformation_amount":0.08,"material_overrides":{}},
+    {"profile_id":"style-soft-romance","ink_gain":0.82,"black_threshold":0.82,"tone_frequency":72.0,"tone_angle":-0.28,"tone_softness":0.11,"hatch_mix":0.0,"solid_black_mix":0.02,"colour_mix":0.28,"saturation":0.72,"contrast":0.88,"border_weight":0.75,"deformation_amount":0.03,"material_overrides":{}},
+    {"profile_id":"style-colour-hybrid","ink_gain":0.95,"black_threshold":0.68,"tone_frequency":96.0,"tone_angle":0.18,"tone_softness":0.07,"hatch_mix":0.0,"solid_black_mix":0.20,"colour_mix":0.78,"saturation":1.12,"contrast":1.02,"border_weight":0.95,"deformation_amount":0.02,"material_overrides":{}}
+  ]
+}

@@ -1,0 +1,29 @@
+name: shader-golden
+on: [workflow_dispatch]
+permissions: {contents: read}
+jobs:
+  godot:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+        with: {python-version: "3.11"}
+      - run: uv sync --extra dev
+      - run: uv run inkctl demo-build --repo . --clean
+      - run: uv run inkctl golden godot-prepare --repo .
+      - name: Install checksum-pinned Godot 4.7-stable
+        env:
+          GODOT_ZIP_SHA256: 0b1a6c54c2c619c12e169fe9241edda4b81080b519451cec2984bf0d2c6cb73c
+        run: |
+          curl --fail --location --retry 3 "https://github.com/godotengine/godot-builds/releases/download/4.7-stable/Godot_v4.7-stable_linux.x86_64.zip" -o /tmp/godot.zip
+          echo "${GODOT_ZIP_SHA256}  /tmp/godot.zip" | sha256sum --check --strict
+          unzip -q /tmp/godot.zip -d /tmp/godot
+          install -Dm755 /tmp/godot/Godot_v4.7-stable_linux.x86_64 /usr/local/bin/godot
+      - run: godot --headless --path apps/game --editor --quit-after 5
+      - run: godot --headless --path apps/game --script res://tests/golden_render.gd
+      - run: uv run inkctl golden godot-check --repo .
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: godot-golden
+          path: artifacts/validation/godot_golden/
