@@ -2,6 +2,6 @@
   "phase": "GITHUB_IMPORT_V0_3_0",
   "ticket_total": 29,
   "godot_golden_harness_implemented": true,
-  "godot_runtime_executions": 0,
+  "godot_runtime_executions": 1,
   "external_gate_claims": 0
 }

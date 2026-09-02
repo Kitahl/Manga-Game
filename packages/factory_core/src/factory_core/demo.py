@@ -8,7 +8,7 @@ from inkborne_schemas import (
     ContinuityMetadata, DependencyRef, LineageEvidence, PanelSemantics,
     ProvenanceRecord, RightsVector, RunEventType, StyleMetadata,
 )
-from .hashing import hash_file_manifest, sha256_file
+from .hashing import hash_file_manifest, sha256_image_pixels
 from .io import write_json_atomic
 from .ledger import LedgerBuilder
 from .reference_renderer import load_style_profiles, render_runtime_panel
@@ -112,7 +112,7 @@ def build(repo: Path, clean: bool = False) -> dict[str, object]:
     for profile in load_style_profiles(repo / "config/style_profiles.yaml"):
         output = repo / "tests/goldens/python_reference" / ASSET_ID / f"{profile.profile_id}.png"
         render_runtime_panel(runtime_dir, profile, output)
-        golden_hashes[profile.profile_id] = sha256_file(output)
+        golden_hashes[profile.profile_id] = sha256_image_pixels(output)
     expected_path = repo / "tests/goldens/expected.json"
     if expected_path.exists():
         import json
@@ -124,4 +124,4 @@ def build(repo: Path, clean: bool = False) -> dict[str, object]:
     ledger_builder.append(RunEventType.DRAFT_PICK, {"candidate_id":ASSET_ID, "genre_before":[0.25]*4, "genre_after":[0.25]*4, "momentum_after":[0.25]*4})
     ledger = ledger_builder.build()
     write_json_atomic(repo / "artifacts/validation/run_ledger.manual.json", ledger.model_dump(mode="json"))
-    return {"status":"PASS", "approved_master_sha256":master_hash, "runtime_panel_sha256":runtime_hash, "golden_hashes":golden_hashes, "run_ledger_final_state_hash":ledger.final_state_hash}
+    return {"status":"PASS", "approved_master_sha256":master_hash, "runtime_panel_sha256":runtime_hash, "golden_hashes":golden_hashes, "golden_identity":"decoded-rgb-pixels", "run_ledger_final_state_hash":ledger.final_state_hash}

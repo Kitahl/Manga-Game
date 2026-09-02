@@ -1,0 +1,7 @@
+# ADR-0020 — Golden identity is decoded pixels, never PNG container bytes
+
+Golden render identity is the SHA-256 of an image's decoded RGB pixels under a canonical `mode:widthxheight:` header (`factory_core.hashing.sha256_image_pixels`), not the SHA-256 of the PNG file.
+
+Measured evidence: `tests/goldens/expected.json` previously stored `sha256_file` of the PNGs written by `factory_core.reference_renderer.render_runtime_panel`. Those file hashes diverged across Windows, Linux (WSL), and GitHub CI (run 33235776598) because PNG container bytes depend on the encoder and zlib build, and `factory_core/demo.py` raised `project-controlled golden hashes changed` on every platform. The decoded pixels were byte-identical across the same platforms — maximum channel delta 0 on all four style profiles. The renderer math (float32) is unchanged; only the identity function changed.
+
+Consequence: `demo.build`, `prepare_godot_golden_contract` (`baseline_sha256`), and `GoldenRenderCase.observed_sha256` all compare decoded RGB pixels, and `demo.build` reports `golden_identity: "decoded-rgb-pixels"`. PNG container bytes are never an identity for a golden. The Godot execution receipt keeps a file hash of the image Godot wrote, because that check binds a receipt to a file produced on the same machine, not to a cross-platform baseline. This ADR does not relax any invariant in `AGENTS.md`; it does not convert an unexecuted Godot gate into a PASS.

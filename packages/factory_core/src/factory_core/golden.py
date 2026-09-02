@@ -3,7 +3,7 @@ import numpy as np
 from PIL import Image
 from inkborne_schemas import GodotGoldenContract, GodotGoldenRenderReport, GoldenRenderCase
 from .catalog import AssetCatalog
-from .hashing import hash_named_blobs, sha256_file
+from .hashing import hash_named_blobs, sha256_file, sha256_image_pixels
 from .io import read_json, write_json_atomic
 from .reference_renderer import load_style_profiles
 
@@ -27,7 +27,7 @@ def prepare_godot_golden_contract(repo: Path, asset_id: str = "pan-manual-001"):
     cases = []
     for profile in profiles:
         baseline = repo / DEFAULT_GOLDEN_ROOT / f"{profile.profile_id}.png"
-        baseline_hash = sha256_file(baseline)
+        baseline_hash = sha256_image_pixels(baseline)
         if expected.get(profile.profile_id) != baseline_hash:
             raise ValueError(f"golden baseline hash changed: {profile.profile_id}")
         cases.append({"profile_id":profile.profile_id,"baseline_path":baseline.relative_to(repo).as_posix(),"baseline_sha256":baseline_hash,"observed_filename":f"{profile.profile_id}.png","profile":profile.model_dump(mode="json")})
@@ -66,12 +66,13 @@ def check_godot_goldens(repo: Path):
     for spec in contract.cases:
         baseline = repo / spec.baseline_path
         observed = repo / rows[spec.profile_id]["path"]
-        observed_hash = sha256_file(observed)
-        if rows[spec.profile_id]["sha256"] != observed_hash:
+        observed_file_hash = sha256_file(observed)
+        if rows[spec.profile_id]["sha256"] != observed_file_hash:
             raise ValueError("observed Godot image hash mismatch")
+        observed_pixel_hash = sha256_image_pixels(observed)
         maximum, mean, fraction, size = _compare(baseline, observed, contract.max_allowed_channel_delta)
         passed = maximum <= contract.max_allowed_channel_delta and fraction <= contract.max_allowed_mismatch_fraction
-        cases.append(GoldenRenderCase(profile_id=spec.profile_id,baseline_path=spec.baseline_path,baseline_sha256=spec.baseline_sha256,observed_sha256=observed_hash,width=size[0],height=size[1],max_channel_delta=maximum,mean_channel_delta=mean,mismatch_pixel_fraction=fraction,passed=passed))
+        cases.append(GoldenRenderCase(profile_id=spec.profile_id,baseline_path=spec.baseline_path,baseline_sha256=spec.baseline_sha256,observed_sha256=observed_pixel_hash,width=size[0],height=size[1],max_channel_delta=maximum,mean_channel_delta=mean,mismatch_pixel_fraction=fraction,passed=passed))
         baseline_blobs[spec.profile_id] = baseline.read_bytes()
     report = GodotGoldenRenderReport(status="PASS" if all(case.passed for case in cases) else "FAIL",renderer_revision="1.0.0",runtime_asset_id=contract.runtime_asset_id,contract_sha256=sha256_file(contract_path),shader_sha256=contract.shader_sha256,runner_sha256=contract.runner_sha256,godot_version=version.get("string","4.7"),rendering_method=receipt.get("rendering_method","unknown"),baseline_bundle_sha256=hash_named_blobs(baseline_blobs),case_count=len(cases),max_allowed_channel_delta=contract.max_allowed_channel_delta,max_allowed_mismatch_fraction=contract.max_allowed_mismatch_fraction,cases=tuple(cases))
     write_json_atomic(contract_path.parent / "report.json", report.model_dump(mode="json"))

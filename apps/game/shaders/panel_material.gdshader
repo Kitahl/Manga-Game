@@ -12,8 +12,8 @@ uniform float solid_black_mix = 0.0;
 uniform float saturation = 1.0;
 uniform float contrast = 1.0;
 uniform vec2 render_size = vec2(1600.0, 2400.0);
-vec2 rot(vec2 p, float a) { float c=cos(a); float s=sin(a); return mat2(c,-s,s,c)*p; }
-float dot_pattern(vec2 px, float freq) { vec2 q=fract(rot(px/render_size,tone_angle)*freq)-0.5; return length(q); }
+vec2 rot(vec2 p, float a) { float c=cos(a); float s=sin(a); return mat2(vec2(c, s), vec2(-s, c))*p; }
+float dot_pattern(vec2 px, float freq) { vec2 q=fract(rot((px-vec2(0.5))/render_size,tone_angle)*freq)-0.5; return length(q); }
 void fragment() {
     float ink=texture(ink_tex,UV).r; vec4 ir=texture(ir_tex,UV); float shade=ir.r; float region=floor(ir.g*255.0+0.5); float exclusion=ir.a;
     vec3 base=texture(palette_tex,vec2((region+0.5)/256.0,0.5)).rgb; float radius=mix(0.05,0.48,shade);
