@@ -13,3 +13,7 @@ artifacts/validation/
 tests/goldens/python_reference/
 models/
 datasets/
+
+# Gauntlet/Claude local runtime state (never committed)
+.egrt/
+.claude/settings.local.json

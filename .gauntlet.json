@@ -1,0 +1,34 @@
+{
+  "state_dir": ".egrt/state",
+  "governing_files": [
+    "AGENTS.md",
+    "README.md",
+    "BUILD_STATUS.md",
+    "CODEX_HANDOFF.md",
+    "docs/AI_INDEX.md",
+    "docs/KNOWN_BLOCKERS.md",
+    "docs/adr/0019-godot-headless-golden-evidence-boundary.md",
+    "orchestration/TASKS.json",
+    "orchestration/BOARD.json"
+  ],
+  "runtime": {
+    "enabled": true,
+    "schema": "egrt.runtime.v1",
+    "persist_raw_prompts": false,
+    "persist_raw_tool_output": false,
+    "release_gate": true,
+    "active_task_required_for_gate": true
+  },
+  "boundary": {
+    "enabled": true,
+    "near_duplicate_threshold": 0.72,
+    "judge_model": null,
+    "incident_refractory_turns": 3
+  },
+  "ledger": {
+    "enabled": false,
+    "path": null,
+    "accept_runtime_receipts": true,
+    "require_content_hash_when_present": true
+  }
+}
