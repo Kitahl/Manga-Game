@@ -17,3 +17,6 @@ datasets/
 # Gauntlet/Claude local runtime state (never committed)
 .egrt/
 .claude/settings.local.json
+
+# Session-local Process Assurance hook config (not part of the game)
+.gauntlet.json
