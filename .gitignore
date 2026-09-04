@@ -1,0 +1,22 @@
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+apps/game/.godot/
+apps/game/content/catalog.json
+apps/game/content/panels/
+factory_storage/approved_masters/
+factory_storage/candidates/
+artifacts/validation/
+tests/goldens/python_reference/
+models/
+datasets/
+
+# Gauntlet/Claude local runtime state (never committed)
+.egrt/
+.claude/settings.local.json
+
+# Session-local Process Assurance hook config (not part of the game)
+.gauntlet.json
